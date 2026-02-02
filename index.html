@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マルチメディアクリエイター・ワークショップ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">VisualStories.</div>
+            <ul>
+                <li><a href="#workflow">ワークフロー</a></li>
+                <li><a href="#tools">ツール</a></li>
+                <li><a href="#tips">プロのヒント</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="badge">学生ワークショップ 2026</span>
+                <h1>あなたの<br><span class="gradient-text">創造性を解き放て</span></h1>
+                <p>スマートフォン、AI音楽、プロフェッショナルな編集ツールを使って、物語を伝える技術をマスターしよう。<br>あなたの物語はここから始まります。</p>
+                <button class="btn-primary"
+                    onclick="document.getElementById('workflow').scrollIntoView({behavior: 'smooth'})">制作を開始</button>
+            </div>
+        </section>
+
+        <section id="workflow" class="workflow">
+            <h2>クリエイティブ・プロセス</h2>
+            <div class="cards-grid">
+                <!-- Step 1 -->
+                <div class="card">
+                    <div class="card-icon">01</div>
+                    <h3>構想と計画</h3>
+                    <p>伝えたいメッセージを明確にし、物語を視覚化します。撮影前に<strong>絵コンテ・テンプレート</strong>を使って、すべてのショットを計画しましょう。</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="card">
+                    <div class="card-icon">02</div>
+                    <h3>プロのように撮影</h3>
+                    <p>スマホカメラの可能性を最大限に引き出します。手振れ補正、ライティングの秘訣、シネマティックなカメラワークを学びましょう。</p>
+                    <ul class="mini-list">
+                        <li>標準 vs シネマティック</li>
+                        <li>ライティング制御</li>
+                        <li>クリアな音声</li>
+                    </ul>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="card">
+                    <div class="card-icon">03</div>
+                    <h3>AI音楽作曲</h3>
+                    <p><strong>SunoAI</strong>でオリジナルのサウンドトラックを作成。カスタムプロンプトで、シーンに完璧なムードをデザインしましょう。</p>
+                    <div class="prompt-box">
+                        "Upbeat pop rock, energetic, school spirit..."
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="card">
+                    <div class="card-icon">04</div>
+                    <h3>魔法の編集</h3>
+                    <p><strong>Adobe Express</strong>で素材を一つにまとめます。動画クリップ、音楽、テキストを重ねて、洗練された傑作に仕上げましょう。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tips" class="tips-section">
+            <h2>クイックリファレンス</h2>
+            <div class="tips-container">
+                <div class="tip-box">
+                    <h4>撮影の鉄則 #1</h4>
+                    <p>常に両手でスマホを持ち、脇を締めて安定させましょう。</p>
+                </div>
+                <div class="tip-box">
+                    <h4>Sunoプロンプトのヒント</h4>
+                    <p>ジャンルとムードを具体的に。[Verse]や[Chorus]タグを使って構成を指定しましょう。</p>
+                </div>
+                <div class="tip-box">
+                    <h4>編集ショートカット</h4>
+                    <p>Adobe Expressのタイムラインで「S」キーを押すと、クリップを正確にカットできます。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 学校マルチメディアプロジェクト。Powered by Antigravity Skills.</p>
+    </footer>
+
+    <script>
+        // Simple intersection observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .tip-box').forEach((el) => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
